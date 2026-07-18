@@ -33,3 +33,6 @@ desktop.ini
 # ── Scripts de utilidad temporal ─────────────────
 /public/reset.php
 /public/test.php
+
+# Configuracion local (puede tener credenciales reales)
+/config/config.php

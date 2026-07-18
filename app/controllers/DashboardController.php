@@ -48,7 +48,10 @@ class DashboardController
 
         $userCardsHtml = '';
         foreach ($usuarios as $usuario) {
-            $usuario['initial'] = mb_strtoupper(mb_substr($usuario['nombre'], 0, 1, 'UTF-8'), 'UTF-8');
+            $n = $usuario['nombre'];
+            $usuario['initial'] = function_exists('mb_strtoupper')
+                ? mb_strtoupper(mb_substr($n, 0, 1, 'UTF-8'), 'UTF-8')
+                : strtoupper(substr($n, 0, 1));
             $userCardsHtml .= View::renderHandlebars('user_card', $usuario);
         }
 
@@ -80,7 +83,10 @@ class DashboardController
 
         // Agregar initial para el avatar del cliente (Handlebars.js)
         $users = array_map(function (array $u): array {
-            $u['initial'] = mb_strtoupper(mb_substr($u['nombre'], 0, 1, 'UTF-8'), 'UTF-8');
+            $n = $u['nombre'];
+            $u['initial'] = function_exists('mb_strtoupper')
+                ? mb_strtoupper(mb_substr($n, 0, 1, 'UTF-8'), 'UTF-8')
+                : strtoupper(substr($n, 0, 1));
             return $u;
         }, $users);
 
