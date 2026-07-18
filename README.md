@@ -82,25 +82,25 @@ cd TU_REPO
 
 ---
 
-### 2️⃣ Configurar variables de entorno
+### 2️⃣ Configurar variables de entorno y config local
 
 ```bash
-# Copiar la plantilla
+# Copiar la plantilla de variables de entorno
 cp .env.example .env        # Linux/Mac
 copy .env.example .env      # Windows CMD
+
+# Copiar la plantilla de configuración PHP
+cp config/config.example.php config/config.php        # Linux/Mac
+copy config\config.example.php config\config.php      # Windows CMD
 ```
 
-Edita el archivo `.env` con tus credenciales de MySQL:
+Edita el archivo `config/config.php` con tus credenciales de MySQL:
 
-```env
-APP_ENV=development
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=access_management
-DB_USER=root
-DB_PASS=tu_contraseña
-BASE_URL=http://localhost:8000
+```php
+define('DB_PASS', getenv('DB_PASS') ?: 'tu_contraseña_aqui');
 ```
+
+> ⚠️ **`config/config.php` está en `.gitignore`** — nunca se sube al repo. Es solo para tu máquina local.
 
 ---
 
