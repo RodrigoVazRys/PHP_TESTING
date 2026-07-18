@@ -1,0 +1,7 @@
+﻿# Bloquear acceso web directo a directorios privados
+# Solo /public debe ser accesible por el servidor web
+# Configurar Apache VirtualHost para que DocumentRoot apunte a /public
+
+# Si el servidor apunta a la raiz del proyecto:
+RewriteEngine On
+RewriteRule ^(?!public/)(.*)$ public/index.php [QSA,L]

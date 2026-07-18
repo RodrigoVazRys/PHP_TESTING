@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────
+#  Access Manager — .gitignore
+# ─────────────────────────────────────────────
+
+# ── Variables de entorno (NUNCA subir al repo) ──
+.env
+
+# ── Dependencias de PHP (Composer) ──────────────
+/vendor/
+
+# ── CSS compilado (se genera con sass) ──────────
+/public/css/app.css
+/public/css/app.css.map
+
+# ── Logs del servidor integrado de PHP ──────────
+*.log
+
+# ── Archivos de sistemas operativos ─────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDEs y editores ──────────────────────────────
+.vscode/
+.idea/
+*.sublime-workspace
+*.code-workspace
+
+# ── Archivos temporales de PHP ───────────────────
+*.swp
+*.swo
+
+# ── Scripts de utilidad temporal ─────────────────
+/public/reset.php
+/public/test.php

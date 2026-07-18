@@ -1,0 +1,57 @@
+{{!-- user_card.hbs - Plantilla Handlebars isomorfica (SSR + CSR) --}}
+<div class="am-user-card" data-user-id="{{id}}">
+
+    <div class="am-user-card__header">
+        <div class="am-user-card__avatar am-avatar--{{rol}}">
+            {{initial}}
+        </div>
+        <div class="am-user-card__status">
+            {{#if activo}}
+                <span class="am-badge am-badge--active"><i class="bi bi-circle-fill"></i> Activo</span>
+            {{else}}
+                <span class="am-badge am-badge--inactive"><i class="bi bi-circle"></i> Inactivo</span>
+            {{/if}}
+        </div>
+    </div>
+
+    <div class="am-user-card__body">
+        <h3 class="am-user-card__name">{{nombre}}</h3>
+        <p class="am-user-card__email">
+            <i class="bi bi-envelope-fill"></i>
+            <span>{{email}}</span>
+        </p>
+        <div class="am-user-card__meta">
+            <span class="am-role-badge am-role-badge--{{rol}}">
+                <i class="bi bi-shield-fill"></i>
+                {{rol}}
+            </span>
+            <span class="am-user-card__date">
+                <i class="bi bi-calendar3"></i>
+                {{created_at}}
+            </span>
+        </div>
+    </div>
+
+    <div class="am-user-card__actions">
+        <button class="am-card-btn am-card-btn--edit btn-edit-user"
+                data-id="{{id}}"
+                title="Editar usuario">
+            <i class="bi bi-pencil-fill"></i>
+            Editar
+        </button>
+        <button class="am-card-btn {{#if activo}}am-card-btn--warning{{else}}am-card-btn--success{{/if}} btn-toggle-user"
+                data-id="{{id}}"
+                data-activo="{{activo}}"
+                title="{{#if activo}}Desactivar{{else}}Activar{{/if}}">
+            <i class="bi bi-{{#if activo}}person-dash-fill{{else}}person-check-fill{{/if}}"></i>
+            {{#if activo}}Desactivar{{else}}Activar{{/if}}
+        </button>
+        <button class="am-card-btn am-card-btn--danger btn-delete-user"
+                data-id="{{id}}"
+                data-nombre="{{nombre}}"
+                title="Eliminar usuario">
+            <i class="bi bi-trash3-fill"></i>
+        </button>
+    </div>
+
+</div>
